@@ -23,8 +23,13 @@ repositories {
 dependencies {
     minecraft "net.minecraftforge:forge:${project.minecraftVersion}-${project.forgeVersion}"
     implementation fg.deobf("team.lodestar.lodestone:lodestone:${project.minecraftVersion}-${project.lodestoneVersion}")
+    //1.18.2 Example: implementation fg.deobf("team.lodestar.lodestone:lodestone:1.18.2-1.4.1.435")
+    //1.19.2 Example: implementation fg.deobf("team.lodestar.lodestone:lodestone:1.19.2-1.4.2.83")
+    //1.20.1 Example: implementation fg.deobf("team.lodestar.lodestone:lodestone:1.20.1-1.4.2.62")
 }
 ```
+
+
 
 ### Curseforge Maven
 ```groovy
