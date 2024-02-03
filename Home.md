@@ -46,11 +46,11 @@ repositories {
 
 dependencies {
     minecraft "net.minecraftforge:forge:${project.minecraftVersion}-${project.forgeVersion}"
-    runtimeOnly fg.deobf("curse.maven:lodestone-616457:fileid")
+    runtimeOnly fg.deobf("curse.maven:lodestone-616457:[Put The Lodestone Curseforge File ID Here]")
 }
 ```
 When using the Curseforge Maven option, simply choose the exact lodestone file you want to use in your project and look for the Curse Maven Snippet
-![](https://imgur.com/XmkQKaA)
+![](https://imgur.com/XmkQKaA.png)
 
 ### CuriosAPI
 Lodestone has some features that utilize the CuriosAPI codebase, and as such depends on CuriosAPI. Make sure that you have the theillusivec4 maven defined in your repositories block.
