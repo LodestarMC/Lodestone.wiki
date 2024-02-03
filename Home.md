@@ -46,7 +46,7 @@ repositories {
 
 dependencies {
     minecraft "net.minecraftforge:forge:${project.minecraftVersion}-${project.forgeVersion}"
-    runtimeOnly fg.deobf("curse.maven:lodestone-616457:3759881")
+    runtimeOnly fg.deobf("curse.maven:lodestone-616457:fileid")
 }
 ```
 When using the Curseforge Maven option, simply choose the exact lodestone file you want to use in your project and look for the Curse Maven Snippet
