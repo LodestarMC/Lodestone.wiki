@@ -89,4 +89,4 @@ Lodestone has some features that utilize the CuriosAPI codebase, and as such dep
 
 
 # Documented Features
-- 
+- [InWorld Particles](https://github.com/LodestarMC/Lodestone/wiki/InWorld-Particles)
