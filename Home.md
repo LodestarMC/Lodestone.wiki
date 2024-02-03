@@ -52,6 +52,7 @@ dependencies {
 When using the Curseforge Maven option, simply choose the exact lodestone file you want to use in your project and look for the Curse Maven Snippet
 ![](https://imgur.com/XmkQKaA)
 
+### CuriosAPI
 Lodestone has some features that utilize the CuriosAPI codebase, and as such depends on CuriosAPI. Make sure that you have the theillusivec4 maven defined in your repositories block.
 ```groovy
     maven {
@@ -60,7 +61,7 @@ Lodestone has some features that utilize the CuriosAPI codebase, and as such dep
     }
 ```
 
-
+### Mixin Setup
 
 Lodestone also utilizes mixins, and without the appropriate plugin present in your Lodestone-dependent project the game will refuse to launch.
 
