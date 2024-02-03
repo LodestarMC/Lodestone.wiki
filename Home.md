@@ -6,7 +6,7 @@ The way I approach writing this wiki will essentially work on a priority system.
 
 # Setup Guide
 
-`
+`groovy
     implementation fg.deobf("team.lodestar.lodestone:lodestone:${minecraftVersion}-${project.lodestoneVersion}")
 `
 
