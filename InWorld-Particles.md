@@ -36,3 +36,5 @@ The given codeblock is within a `BlockEntity#tick` method, and simply spawns som
 Worth noting is; for scale, transparency, color, and spin you will be using ParticleData classes. 
 These include: `ColorParticleData` for color, `SpinParticleData` for rotation and `GenericParticleData` for everything else.
 Any of these are simply instantiated using an appropriate `#create` function, and here you will define things such as starting, middle and ending values, a lifetime coefficient, as well as easings. Finalize this by using `#build`
+
+For more examples of InWorld Particle Effects please look at this area of the Malum Repository: [Example Visual Effects](https://github.com/SammySemicolon/Malum-Mod/tree/1.6-1.20.1/src/main/java/com/sammy/malum/visual_effects)
