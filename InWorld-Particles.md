@@ -29,7 +29,8 @@ Here's an example of an actual effect:
                     .enableNoClip()
                     .spawn(level, x, y, z);
         }
-    }```
+    }
+```
 
 The given codeblock is within a `BlockEntity#tick` method, and simply spawns some wisp particles at a centered block position.
 Worth noting is; for scale, transparency, color, and spin you will be using ParticleData classes. 
