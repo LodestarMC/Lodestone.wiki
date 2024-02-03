@@ -53,18 +53,9 @@ When using the Curseforge Maven option, simply choose the exact lodestone file y
 
 ![](https://imgur.com/XmkQKaA.png)
 
-### CuriosAPI
-Lodestone has some features that utilize the CuriosAPI codebase, and as such depends on CuriosAPI. Make sure that you have the theillusivec4 maven defined in your repositories block.
-```groovy
-    maven {
-        name 'Curios maven'
-        url = "https://maven.theillusivec4.top/"
-    }
-```
-
 ### Mixin Setup
 
-Lodestone also utilizes mixins, and without the appropriate plugin present in your Lodestone-dependent project the game will refuse to launch.
+Lodestone utilizes mixins, and without the appropriate plugin present in your Lodestone-dependent project the game will refuse to launch.
 
 ```groovy
 buildscript {
@@ -86,6 +77,15 @@ apply plugin: 'org.spongepowered.mixin'
 ```
 
 I believe writing your buildscript as such, and making sure to apply the `'org.spongepowered.mixin'` plugin is enough.
+
+### CuriosAPI
+Lodestone has some features that utilize the CuriosAPI codebase, and as such depends on CuriosAPI. Make sure that you have the theillusivec4 maven defined in your repositories block.
+```groovy
+    maven {
+        name 'Curios maven'
+        url = "https://maven.theillusivec4.top/"
+    }
+```
 
 
 # Documented Features
