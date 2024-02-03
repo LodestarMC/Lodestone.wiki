@@ -9,7 +9,7 @@ The way I approach writing this wiki will essentially work on a priority system.
 Like any other mod, Lodestone needs to be added to the project.
 This can be done using the [Blamejared Maven](https://maven.blamejared.com/team/lodestar/lodestone/lodestone/), or the Curseforge Maven.
 
-### Blamejared Maven dependency setup
+### Blamejared Maven
 ```groovy
 repositories {
     mavenCentral()
@@ -26,7 +26,7 @@ dependencies {
 }
 ```
 
-### Curseforge Maven dependency setup
+### Curseforge Maven
 ```groovy
 repositories {
     mavenCentral()
@@ -50,6 +50,7 @@ dependencies {
 }
 ```
 When using the Curseforge Maven option, simply choose the exact lodestone file you want to use in your project and look for the Curse Maven Snippet
+
 ![](https://imgur.com/XmkQKaA.png)
 
 ### CuriosAPI
