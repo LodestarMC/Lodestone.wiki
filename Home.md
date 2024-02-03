@@ -6,9 +6,76 @@ The way I approach writing this wiki will essentially work on a priority system.
 
 # Setup Guide
 
+- 1. Like any other mod, Lodestone needs to be added to the project.
+This can be done using the [Blamejared Maven](https://maven.blamejared.com/team/lodestar/lodestone/lodestone/), or the Curseforge Maven.
+
+### Blamejared Maven dependency setup
 ```groovy
-    implementation fg.deobf("team.lodestar.lodestone:lodestone:${minecraftVersion}-${project.lodestoneVersion}")
+repositories {
+    mavenCentral()
+    maven {
+        name 'Curios maven'
+        url = "https://maven.theillusivec4.top/"
+    }
+    maven { url = 'https://maven.blamejared.com/' }
+}
+
+dependencies {
+    minecraft "net.minecraftforge:forge:${project.minecraftVersion}-${project.forgeVersion}"
+    implementation fg.deobf("team.lodestar.lodestone:lodestone:${project.minecraftVersion}-${project.lodestoneVersion}")
+}
 ```
+
+### Curseforge Maven dependency setup
+```groovy
+repositories {
+    mavenCentral()
+    maven {
+        name 'Curios maven'
+        url = "https://maven.theillusivec4.top/"
+    }
+    maven {
+        name = "Curse Maven"
+        url "https://cursemaven.com"
+        content {
+            includeGroup "curse.maven"
+        }
+    }
+
+}
+
+dependencies {
+    minecraft "net.minecraftforge:forge:${project.minecraftVersion}-${project.forgeVersion}"
+    runtimeOnly fg.deobf("curse.maven:lodestone-616457:3759881")
+}
+```
+When using the Curseforge Maven option, simply choose the exact lodestone file you want to use in your project and look for the Curse Maven Snippet
+![](https://imgur.com/XmkQKaA)
+
+- 2. Lodestone has some features that utilize the CuriosAPI codebase, and as such depends on CuriosAPI. Make sure that you have the theillusivec4 maven defined in your repositories block.
+
+- 3. Lodestone utilizes mixins, and without the appropriate plugin present in your Lodestone-dependent project the game will refuse to launch.
+
+```groovy
+buildscript {
+    repositories {
+        maven { url = 'https://files.minecraftforge.net/maven' }
+        maven { url = 'https://repo.spongepowered.org/repository/maven-public/' }
+        mavenCentral()
+    }
+    dependencies {
+        classpath group: 'net.minecraftforge.gradle', name: 'ForgeGradle', version: '5.1.+', changing: true
+        classpath 'org.spongepowered:mixingradle:0.7-SNAPSHOT'
+    }
+}
+
+apply plugin: 'net.minecraftforge.gradle'
+apply plugin: 'eclipse'
+apply plugin: 'maven-publish'
+apply plugin: 'org.spongepowered.mixin'
+```
+
+I believe writing your buildscript as such, and making sure to apply the `'org.spongepowered.mixin'` plugin is enough.
 
 
 # Documented Features
