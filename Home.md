@@ -82,6 +82,7 @@ apply plugin: 'org.spongepowered.mixin'
 ```
 
 I believe writing your buildscript as such, and making sure to apply the `'org.spongepowered.mixin'` plugin is enough.
+For reference, the buildscript is the very first codeblock in your build.gradle file. It should be right at the very top.
 
 ### CuriosAPI
 Lodestone has some features that utilize the CuriosAPI codebase, and as such depends on CuriosAPI. Make sure that you have the theillusivec4 maven defined in your repositories block.
