@@ -10,7 +10,7 @@ The Particle Builder will require a particle type and nothing else. Once that's 
 
 Here's an example of an actual effect:
 ```java
-    import net.minecraft.client.*;
+import net.minecraft.client.*;
 import net.minecraft.client.player.*;
 import net.minecraft.world.level.*;
 import net.minecraft.world.phys.*;
