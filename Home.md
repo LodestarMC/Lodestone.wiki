@@ -90,9 +90,13 @@ Lodestone has some features that utilize the CuriosAPI codebase, and as such dep
     maven {
         name 'Curios maven'
         url = "https://maven.theillusivec4.top/"
+		content {
+            includeGroupByRegex "top\\.theillusivec4.*"
+        }
     }
 ```
 
 
 # Documented Features
 - [InWorld Particles](https://github.com/LodestarMC/Lodestone/wiki/InWorld-Particles)
+- [Post Processing Shaders](https://github.com/LodestarMC/Lodestone/wiki/Post-Processing-Shaders)
