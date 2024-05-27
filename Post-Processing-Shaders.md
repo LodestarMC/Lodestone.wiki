@@ -323,7 +323,7 @@ Now to complete the shader...
 ```glsl
 #version 150
 
-#moj_import <lodestone:common.glsl>
+#moj_import <lodestone:common_math.glsl>
 
 // Samplers
 uniform sampler2D DiffuseSampler;
@@ -359,9 +359,9 @@ void main() {
     }
 }
 ```
-Its important that you import Lodestone's [common functions](https://github.com/LodestarMC/Lodestone/blob/1.20/src/main/resources/assets/lodestone/shaders/include/common.glsl) in your shader file or else fetch3 and getWorldPos will not work.
+Its important that you import Lodestone's [common functions](https://github.com/LodestarMC/Lodestone/blob/1.20/src/main/resources/assets/lodestone/shaders/include/common_math.glsl) in your shader file or else fetch3 and getWorldPos will not work.
 ```glsl
-#moj_import <lodestone:common.glsl>
+#moj_import <lodestone:common_math.glsl>
 ```
 
 
