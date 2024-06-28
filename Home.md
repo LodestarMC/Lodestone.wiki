@@ -28,7 +28,32 @@ dependencies {
     //1.20.1 Example: implementation fg.deobf("team.lodestar.lodestone:lodestone:1.20.1-1.4.2.62")
 }
 ```
+**Fabric** dependency is very similar
+```groovy
 
+repositories {
+    maven {url = 'https://maven.blamejared.com/' }
+    maven {url = "https://mvn.devos.one/releases/" }
+    maven {url = "https://api.modrinth.com/maven" }
+    maven {url = "https://maven.theillusivec4.top/"}
+    maven {url = "https://maven.jamieswhiteshirt.com/libs-release"}
+    maven {url = 'https://maven.ladysnake.org/releases'}
+    maven {url = "https://maven.terraformersmc.com/"}
+}
+
+dependencies { 
+    modImplementation("team.lodestar.lodestone:lodestone:${project.minecraft_version}-${project.lodestone_version}-fabric")
+    //For this you also need the following
+    modImplementation("dev.onyxstudios.cardinal-components-api:cardinal-components-base:${project.cca_version}")
+    modImplementation("dev.onyxstudios.cardinal-components-api:cardinal-components-entity:${project.cca_version}")
+    modImplementation("dev.onyxstudios.cardinal-components-api:cardinal-components-world:${project.cca_version}")
+
+    modImplementation("dev.emi:trinkets:${project.trinkets_version}")
+    modImplementation("io.github.fabricators_of_create.Porting-Lib:base:${project.porting_lib_version}+${project.minecraft_version}")
+    modImplementation("com.jamieswhiteshirt:reach-entity-attributes:${project.rea_version}")
+}
+
+```
 
 
 ### Curseforge Maven
