@@ -49,7 +49,7 @@ dependencies {
     modImplementation("dev.onyxstudios.cardinal-components-api:cardinal-components-world:${project.cca_version}")
 
     modImplementation("dev.emi:trinkets:${project.trinkets_version}")
-    modImplementation("io.github.fabricators_of_create.Porting-Lib:base:${project.porting_lib_version}+${project.minecraft_version}")
+    modImplementation("io.github.fabricators_of_create.Porting-Lib:Porting-Lib:${project.porting_lib_version}+${project.minecraft_version}")
     modImplementation("com.jamieswhiteshirt:reach-entity-attributes:${project.rea_version}")
 }
 
