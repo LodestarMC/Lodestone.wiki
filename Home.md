@@ -29,6 +29,22 @@ dependencies {
 }
 ```
 **Fabric** dependency is very similar
+
+```txt
+port_lib_version = 2.3.4+1.20.1
+port_lib_modules = \
+  accessors,\
+  base,\
+  blocks,\
+  core,\
+  data,\
+  extensions,\
+  lazy_registration,\
+  model_generators,\
+  models,\
+  networking,\
+  tool_actions
+```
 ```groovy
 
 repositories {
@@ -49,7 +65,9 @@ dependencies {
     modImplementation("dev.onyxstudios.cardinal-components-api:cardinal-components-world:${project.cca_version}")
 
     modImplementation("dev.emi:trinkets:${project.trinkets_version}")
-    modImplementation("io.github.fabricators_of_create.Porting-Lib:Porting-Lib:${project.porting_lib_version}+${project.minecraft_version}")
+    for (String module in port_lib_modules.split(",")) {
+        modImplementation("io.github.fabricators_of_create.Porting-Lib:$module:$port_lib_version")
+    }
     modImplementation("com.jamieswhiteshirt:reach-entity-attributes:${project.rea_version}")
 }
 
