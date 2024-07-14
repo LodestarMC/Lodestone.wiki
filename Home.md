@@ -7,9 +7,11 @@ The way I approach writing this wiki will essentially work on a priority system.
 # Setup Guide
 
 Like any other mod, Lodestone needs to be added to the project.
-This can be done using the [Blamejared Maven](https://maven.blamejared.com/team/lodestar/lodestone/lodestone/), or the Curseforge Maven.
+This can be done using the [Blamejared Maven](https://maven.blamejared.com/team/lodestar/lodestone/lodestone/).
 
-### Blamejared Maven
+## Forge
+
+On Forge, Lodestone requires [Curios](https://github.com/TheIllusiveC4/Curios).
 ```groovy
 repositories {
     mavenCentral()
@@ -22,14 +24,46 @@ repositories {
 
 dependencies {
     minecraft "net.minecraftforge:forge:${project.minecraftVersion}-${project.forgeVersion}"
-    implementation fg.deobf("team.lodestar.lodestone:lodestone:${project.minecraftVersion}-${project.lodestoneVersion}")
+    implementation fg.deobf("team.lodestar.lodestone:lodestone:${minecraft_version}-${lodestone_version}")
     //1.18.2 Example: implementation fg.deobf("team.lodestar.lodestone:lodestone:1.18.2-1.4.1.435")
     //1.19.2 Example: implementation fg.deobf("team.lodestar.lodestone:lodestone:1.19.2-1.4.2.83")
     //1.20.1 Example: implementation fg.deobf("team.lodestar.lodestone:lodestone:1.20.1-1.4.2.62")
+
+    compileOnly fg.deobf("top.theillusivec4.curios:curios-forge:${curios_version}+${minecraft_version}:api")
+    runtimeOnly fg.deobf("top.theillusivec4.curios:curios-forge:${curios_version}+${minecraft_version}")
 }
 ```
-**Fabric** dependency is very similar
 
+### Mixins
+
+Lodestone utilizes mixins, and without the appropriate plugin present in your Lodestone-dependent project the game will refuse to launch.
+
+```groovy
+buildscript {
+    repositories {
+        maven { url = 'https://files.minecraftforge.net/maven' }
+        maven { url = 'https://repo.spongepowered.org/repository/maven-public/' }
+        mavenCentral()
+    }
+    dependencies {
+        classpath group: 'net.minecraftforge.gradle', name: 'ForgeGradle', version: '5.1.+', changing: true
+        classpath 'org.spongepowered:mixingradle:0.7-SNAPSHOT'
+    }
+}
+
+apply plugin: 'net.minecraftforge.gradle'
+apply plugin: 'eclipse'
+apply plugin: 'maven-publish'
+apply plugin: 'org.spongepowered.mixin'
+```
+
+I believe writing your buildscript as such, and making sure to apply the `'org.spongepowered.mixin'` plugin is enough. For reference, the buildscript is the very first codeblock in your build.gradle file. It should be right at the very top.
+
+For more info, consult the [Mixin wiki](https://github.com/SpongePowered/Mixin/wiki/Mixins-on-Minecraft-Forge).
+
+## Fabric
+
+On Fabric, Lodestone requires [Cardinal Components](https://github.com/Ladysnake/Cardinal-Components-API), [Trinkets](https://github.com/emilyploszaj/trinkets), [Porting Lib](https://github.com/Fabricators-of-Create/Porting-Lib), and [Reach Entity Attributes](https://github.com/JamiesWhiteShirt/reach-entity-attributes).
 ```txt
 port_lib_version = 2.3.4+1.20.1
 port_lib_modules = \
@@ -71,72 +105,6 @@ dependencies {
     modImplementation("com.jamieswhiteshirt:reach-entity-attributes:${project.rea_version}")
 }
 
-```
-
-
-### Curseforge Maven
-```groovy
-repositories {
-    mavenCentral()
-    maven {
-        name 'Curios maven'
-        url = "https://maven.theillusivec4.top/"
-    }
-    maven {
-        name = "Curse Maven"
-        url "https://cursemaven.com"
-        content {
-            includeGroup "curse.maven"
-        }
-    }
-
-}
-
-dependencies {
-    minecraft "net.minecraftforge:forge:${project.minecraftVersion}-${project.forgeVersion}"
-    runtimeOnly fg.deobf("curse.maven:lodestone-616457:[Put The Lodestone Curseforge File ID Here]")
-}
-```
-When using the Curseforge Maven option, simply choose the exact lodestone file you want to use in your project and look for the Curse Maven Snippet
-
-![](https://imgur.com/XmkQKaA.png)
-
-### Mixin Setup
-
-Lodestone utilizes mixins, and without the appropriate plugin present in your Lodestone-dependent project the game will refuse to launch.
-
-```groovy
-buildscript {
-    repositories {
-        maven { url = 'https://files.minecraftforge.net/maven' }
-        maven { url = 'https://repo.spongepowered.org/repository/maven-public/' }
-        mavenCentral()
-    }
-    dependencies {
-        classpath group: 'net.minecraftforge.gradle', name: 'ForgeGradle', version: '5.1.+', changing: true
-        classpath 'org.spongepowered:mixingradle:0.7-SNAPSHOT'
-    }
-}
-
-apply plugin: 'net.minecraftforge.gradle'
-apply plugin: 'eclipse'
-apply plugin: 'maven-publish'
-apply plugin: 'org.spongepowered.mixin'
-```
-
-I believe writing your buildscript as such, and making sure to apply the `'org.spongepowered.mixin'` plugin is enough.
-For reference, the buildscript is the very first codeblock in your build.gradle file. It should be right at the very top.
-
-### CuriosAPI
-Lodestone has some features that utilize the CuriosAPI codebase, and as such depends on CuriosAPI. Make sure that you have the theillusivec4 maven defined in your repositories block.
-```groovy
-    maven {
-        name 'Curios maven'
-        url = "https://maven.theillusivec4.top/"
-		content {
-            includeGroupByRegex "top\\.theillusivec4.*"
-        }
-    }
 ```
 
 
