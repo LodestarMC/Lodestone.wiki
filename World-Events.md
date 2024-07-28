@@ -11,8 +11,8 @@ public class WorldEventTypeRegistry {
   
     public static final Supplier<WorldEventType> EXAMPLE_WORLD_EVENT = WORLD_EVENT_TYPES.register("example_event", () ->  
             WorldEventType.Builder.of(ExampleWorldEvent::new, ResourceLocation.fromNamespaceAndPath("mymod", "example_event"))  
-                    .clientSynced(null) // Null = no renderer but still sync to client  
-  .build()  
+                    .clientSynced(null) // Null = no renderer but still sync to clien
+                    .build()  
     );  
       
     public static void init(IEventBus eventBus) {  
