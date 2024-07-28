@@ -6,7 +6,7 @@ As of Lodestone 1.21-1.7
 To create your first world event type you must register it with a custom DeferredRegister. Lodestone has some helper methods to make this process easier for you.
 ```java
 public class WorldEventTypeRegistry {  
-    private static final DeferredRegister<WorldEventType> WORLD_EVENT_TYPES = LodestoneWorldEventTypeRegistry.createRegistry("mymod");  
+    private static final DeferredRegister<WorldEventType> WORLD_EVENT_TYPES = LodestoneWorldEventTypeRegistry.createRegister("mymod");  
     private static final Registry<WorldEventType> REGISTRY = LodestoneWorldEventTypeRegistry.makeRegistry(WORLD_EVENT_TYPES);  
   
     public static final Supplier<WorldEventType> EXAMPLE_WORLD_EVENT = WORLD_EVENT_TYPES.register("example_event", () ->  
