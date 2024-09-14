@@ -2,7 +2,7 @@
 
 Lodestone makes it easier to create custom RenderTypes for all of your rendering needs. It's simply an extension of the vanilla RenderType system, so it's advised you familiarize yourself with that.
 
-To make a LodestoneRenderType, either use an existing rendertype provider and apply your texture, or make your own. Most of the existing RenderTypeProviders are located in `LodestoneRenderTypeRegistry`.
+To make a LodestoneRenderType, either use an existing rendertype provider and apply your texture, or make your own. Most of the existing RenderTypeProviders are located in [LodestoneRenderTypeRegistry](https://github.com/LodestarMC/Lodestone/blob/main/src/main/java/team/lodestar/lodestone/setup/LodestoneRenderTypeRegistry.java).
 
 ```java
 public static final ResourceLocation TEXTURE = new ResourceLocation("modid", "path/to/texture.png");
