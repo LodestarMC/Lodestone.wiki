@@ -1,6 +1,8 @@
+# Overview
+
 Lodestone makes it easier to create custom RenderTypes for all of your rendering needs. It's simply an extension of the vanilla RenderType system, so it's advised you familiarize yourself with that.
 
-To make a LodestoneRenderType, either use an existing rendertype provider and apply your texture, or make your own.
+To make a LodestoneRenderType, either use an existing rendertype provider and apply your texture, or make your own. Most of the existing RenderTypeProviders are located in `LodestoneRenderTypeRegistry`.
 
 ```java
 public static final ResourceLocation TEXTURE = new ResourceLocation("modid", "path/to/texture.png");
@@ -30,5 +32,13 @@ public static final LodestoneRenderType RENDER_TYPE_CUSTOM = MY_PROVIDER.apply(R
 ```
 
 Note: generally, try to create rendertypes in a **static** context. If you need to create a rendertype in a *nonstatic* context use `RenderTypeProvider#applyAndCache` instead of `RenderTypeProvider#apply`.
+
+# Delayed Renderer
+
+WIP
+
+# Shaders
+
+By default, any RenderTypes using Lodestone's Delayed Renderers will have the depth buffer (`"SceneDepthBuffer"`) and inverse projection matrix (`"InvProjMat"`) passed in automatically. You will need to copy the depth buffer first by calling `RenderHandler.copyDepthBuffer(RenderHandler.LODESTONE_DEPTH_CACHE)` (needs confirmation)
 
 TODO: Add code snippets demonstrating how to pass in custom uniforms.
