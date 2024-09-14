@@ -39,6 +39,6 @@ WIP
 
 # Shaders
 
-By default, any RenderTypes using Lodestone's Delayed Renderers will have the depth buffer (`"SceneDepthBuffer"`) and inverse projection matrix (`"InvProjMat"`) passed in automatically. You will need to copy the depth buffer first by calling `RenderHandler.copyDepthBuffer(RenderHandler.LODESTONE_DEPTH_CACHE)` (needs confirmation)
+By default, any RenderTypes using Lodestone's Delayed Renderers will have the depth buffer (`"SceneDepthBuffer"`) and inverse projection matrix (`"InvProjMat"`) passed in automatically.
 
 TODO: Add code snippets demonstrating how to pass in custom uniforms.
