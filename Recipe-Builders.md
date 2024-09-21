@@ -1,7 +1,7 @@
 # Overview
 As of Lodestone 1.21-1.8
 
-Lodestone includes a small package built on top of vanilla recipe builders. The basic classes are `LodestoneRecipeBuilder<Recipe>`, `AutonamedRecipeBuilder<Recipe>` and a `Lodestone[Type]RecipeBuilder` for each of the vanilla `[Type]RecipeBuilder`s.
+Lodestone includes a small package built on top of vanilla recipe builders. The basic classes are `LodestoneRecipeBuilder<Recipe>`, `AutonamedRecipeBuilder<Recipe>` and a `Lodestone[Type]RecipeBuilder` for each of the different vanilla `[Type]RecipeBuilder` types.
 
 These implementations have the following use cases:
 - `LodestoneRecipeBuilder`: For creating your own recipe builder, offers a default save function and others
