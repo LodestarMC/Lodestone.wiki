@@ -1,17 +1,31 @@
 # Overview
 
-Lodestone is a library containing all the code that I throughout my time in the modding scene have found useful. It contains utilities such as a rendering system, static config initialization, simplified block entities & inventories, a simple multiblock system, a custom fire effects, and so on. Just a bunch of random useful stuff that I needed in my other projects.
+**Lodestone** is a utility library that bundles together all of the helpful code I've written or reused throughout my time in the modding scene. It contains features such as:
 
-The way I approach writing this wiki will essentially work on a priority system. You are free to ping me at any time in my discord asking for help with a certain thing, and if I have time I will write about that thing here. After enough time the wiki will contain everything, with the most frequently used things being prioritized.
+* A lightweight rendering system
+* Static config initialization
+* Simplified block entities & inventories
+* A simple multiblock framework
+* Custom fire effects
+* ...and various other utilities.
+
+This library is effectively a collection of a bunch of random useful stuff that I needed in my other projects.
+
+# How this wiki works
+
+I'm building this wiki based on **priority and demand.** If there's anything you'd like explained, feel free to ping me at any time. If I have time, I will update the wiki to accommodate. Over time, the wiki will contain documentation for everything in the library, with the most essential and frequently utilized features being prioritized.
 
 # Setup Guide
 
-Like any other mod, Lodestone needs to be added to the project.
+To use Lodestone in your mod, just add it like any other dependency. 
 This can be done using the [Blamejared Maven](https://maven.blamejared.com/team/lodestar/lodestone/lodestone/).
 
 ## Forge
 
-On Forge, Lodestone requires [Curios](https://github.com/TheIllusiveC4/Curios).
+**Note:** On Forge, Lodestone requires [Curios](https://github.com/TheIllusiveC4/Curios).
+
+
+
 ```groovy
 repositories {
     mavenCentral()
@@ -36,7 +50,9 @@ dependencies {
 
 ### Mixins
 
-Lodestone utilizes mixins, and without the appropriate plugin present in your Lodestone-dependent project the game will refuse to launch.
+Lodestone utilizes mixins, so ensure your ```build.gradle``` file includes the necessary plugin setup - **or your game will refuse to launch.**
+
+
 
 ```groovy
 buildscript {
@@ -57,14 +73,17 @@ apply plugin: 'maven-publish'
 apply plugin: 'org.spongepowered.mixin'
 ```
 
-I believe writing your buildscript as such, and making sure to apply the `'org.spongepowered.mixin'` plugin is enough. For reference, the buildscript is the very first codeblock in your build.gradle file. It should be right at the very top.
 
-For more info, consult the [Mixin wiki](https://github.com/SpongePowered/Mixin/wiki/Mixins-on-Minecraft-Forge).
+This block should go at **the very top** of your ```build.gradle```. For more info, consult the [Mixin wiki](https://github.com/SpongePowered/Mixin/wiki/Mixins-on-Minecraft-Forge).
 
 ## Fabric
 
-On Fabric, Lodestone requires [Cardinal Components](https://github.com/Ladysnake/Cardinal-Components-API), [Trinkets](https://github.com/emilyploszaj/trinkets), [Porting Lib](https://github.com/Fabricators-of-Create/Porting-Lib), and [Reach Entity Attributes](https://github.com/JamiesWhiteShirt/reach-entity-attributes).
-```txt
+On Fabric, Lodestone has a few more dependencies:
+* [Cardinal Components](https://github.com/Ladysnake/Cardinal-Components-API), 
+* [Trinkets](https://github.com/emilyploszaj/trinkets), 
+* [Porting Lib](https://github.com/Fabricators-of-Create/Porting-Lib)
+* [Reach Entity Attributes](https://github.com/JamiesWhiteShirt/reach-entity-attributes)
+```groovy
 port_lib_version = 2.3.4+1.20.1
 port_lib_modules = \
   accessors,\
@@ -109,6 +128,8 @@ dependencies {
 
 
 # Documented Features
+These are the features currently documented in this wiki:
+
 - [InWorld Particles](https://github.com/LodestarMC/Lodestone/wiki/InWorld-Particles)
 - [Post Processing Shaders](https://github.com/LodestarMC/Lodestone/wiki/Post-Processing-Shaders)
 - [World Events](https://github.com/LodestarMC/Lodestone/wiki/World-Events)
