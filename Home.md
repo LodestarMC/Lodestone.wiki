@@ -6,7 +6,7 @@
 * Static config initialization
 * Simplified block entities & inventories
 * A simple multiblock framework
-* Custom fire effects
+* A networked and local screenshake implementation
 * ...and various other utilities.
 
 This library is effectively a collection of a bunch of random useful stuff that I needed in my other projects.
