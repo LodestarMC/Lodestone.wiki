@@ -1,14 +1,17 @@
-One of the more sought out and key features of Lodestone is the Particle System.
-Lodestone Particles are still based on the Particle Engine, it's not a brand new thing with no connection to minecraft, but it is quite elaborate.
-The basic premise is to allow Lodestone Particles to have everything about them defined by the WorldParticleBuilder, hopefully preventing the need for any hardcoded behavior.
+One of the most sought-out features in the Lodestone library is its particle system.
+Lodestone particles aren't an entirely new system, but instead are built on top of Minecraft's base particle engine. They are fully configurable, far more flexible, free from hardcoded behavior, and much more elaborate. This allows you to create far richer effects.
 
-To begin, you will need to instantiate a WorldParticleBuilder using `WorldParticleBuilder.create`
+#  Getting Started
+
+To begin, you will need to instantiate a `WorldParticleBuilder` using `WorldParticleBuilder.create(...)`. All you need is a particle type.
 ```java
     var builder = WorldParticleBuilder.create(LodestoneParticleRegistry.WISP_PARTICLE)
 ```
-The Particle Builder will require a particle type and nothing else. Once that's done, you are free to edit the properties that your particle will be spawned with in any way you want. And once you're done, simply use one of the `spawn` methods provided by the builder.
+From here, you'll set all of the properties you desire, and once you're ready, you'll use `.spawn(...)` to put it in the world.
 
-Here's an example of an actual effect:
+# Example Effect
+
+The following class spawns a particle at the player's position every tick:
 ```java
 import net.minecraft.client.*;
 import net.minecraft.client.player.*;
@@ -54,9 +57,64 @@ public class ExampleParticleEffect {
 }
 ```
 
-The given codeblock is a class that when present in your mod will spawn a particle every tick at the player's position.
-Worth noting is; for scale, transparency, color, and spin you will be using ParticleData classes. 
-These include: `ColorParticleData` for color, `SpinParticleData` for rotation and `GenericParticleData` for everything else.
-Any of these are simply instantiated using an appropriate `#create` function, and here you will define things such as starting, middle and ending values, a lifetime coefficient, as well as easings. Finalize this by using `#build`
+### A Note on Data Types
 
-For more examples of InWorld Particle Effects please look at this area of the Malum Repository: [Example Visual Effects](https://github.com/SammySemicolon/Malum-Mod/tree/1.6-1.20.1/src/main/java/com/sammy/malum/visual_effects)
+Some particle properties use data classes to define their transitions over time. These are built using their respective 'create(...)' methods, then finalized with 'build()':
+* `GenericParticleData` - Used for scale and transparency
+* `ColorParticleData` - Controls color transitions
+* `SpinParticleData` - Handles spin and rotation
+
+## What You Can Set
+
+
+
+Here's a rundown of everything `WorldParticleBuilder` lets you configure:
+
+> **Note:** The `(...)` after method names indicates the method accepts one or more parameters.
+
+<details> <summary><strong>Visuals</strong></summary>
+
+* `setColorData(...)` - Controls color transitions over time
+* `setTransparencyData(...)` - Alpha fade in/out
+* `setScaleData(...)` - Size over time
+* `setSpinData(...)` - Rotation speed and easing
+* `setRenderType(...)` - Choose render style (transparent, additive, etc.)
+
+</details>
+
+<details> <summary><strong>Motion and Behavior</strong></summary>
+
+* `addMotion(...)` - Apply constant velocity
+* `setMotion(...)` - Override motion directly
+* `setRandomMotion(...)` — Sets maximum random velocity components on spawn
+* `setRandomOffset(...)` — Adds random positional offset on spawn
+* `enableNoClip()` / `disableNoClip()` - Allows particles to pass through blocks or not
+
+</details>
+
+<details> <summary><strong>Timing</strong></summary>
+
+* `setLifetime(...)` - How long it lasts
+* `modifyLifetime(...)` / `multiplyLifetime(...)` — Adjust lifetime dynamically or proportionally
+* `setLifeDelay(...)` - Spawn delay before it appears
+* `modifyLifeDelay(...)` / `multiplyLifeDelay(...)` — Adjust spawn delay dynamically or proportionally
+
+</details>
+
+<details> <summary><strong>Spawning</strong></summary>
+
+* `spawn(...)` — Spawns the particle at the specified position in the given world.
+* `repeat(...)` — Spawns the particle `n` times at the position.
+* `surroundBlock(...)` — Spawns particles around a block face or multiple faces.
+* `surroundVoxelShape(...)` — Spawns particles along a voxel shape's edges.
+* `spawnAtRandomFace(...)` — Spawns a particle on a random face of a block.
+* `createCircle(...)` — Spawns a particle in a circular pattern.
+* `createBlockOutline(...)` — Spawns particles outlining the block's shape.
+
+> To spawn particles on an entity or player, call `spawn()` with their position coordinates.
+
+</details>
+
+## Further Examples
+
+For more examples of InWorld particle effects, please look at this selection of the Malum Repository: [Example Visual Effects](https://github.com/SammySemicolon/Malum-Mod/tree/1.6-1.20.1/src/main/java/com/sammy/malum/visual_effects)
