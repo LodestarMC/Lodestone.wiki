@@ -1,4 +1,4 @@
-One of the most sought-out features in the Lodestone library is its particle system.
+One of the most refined features in the Lodestone library is its particle system.
 Lodestone particles aren't an entirely new system, but instead are built on top of Minecraft's base particle engine. They are fully configurable, far more flexible, free from hardcoded behavior, and much more elaborate. This allows you to create far richer effects.
 
 #  Getting Started
