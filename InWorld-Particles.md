@@ -35,7 +35,7 @@ public class ExampleParticleEffect {
     
     @SubscribeEvent
     public static void clientTick(TickEvent.ClientTickEvent event) {
-        final LocalPlayer player = Minecraft.getInstance().player;
+        LocalPlayer player = Minecraft.getInstance().player;
         if (player != null) {
             spawnExampleParticles(player.level(), player.position());
         }
