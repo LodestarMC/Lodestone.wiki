@@ -41,7 +41,7 @@ Advanced customization is possible by adding particle actors — functions that 
 * `addActor(...)` — Adds a generic actor.
 
 # InWorld Particles
-InWorld Particles are rendered in the game world that interact with the geometry, created with `WorldParticleBuilder`
+InWorld Particles are rendered in the game world and interact with the geometry, created with `WorldParticleBuilder`
 
 Here's a rundown of everything `WorldParticleBuilder` lets you configure:
 
