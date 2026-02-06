@@ -9,7 +9,7 @@
     - [Post Processing Shaders](Post-Processing-Shaders)
   - Models
       - [OBJ Models](Obj-Models)
-      - ~~[Bedrock Geometry Models](Bedrock-Geo-Models.md)~~
+      - ~~[Bedrock Geometry Models](Bedrock-Geo-Models)~~
 
 </details>
 <details><summary>Utilities</summary>
@@ -19,11 +19,11 @@
   - ~~[Command Codecs](Command-Codecs)~~
   - ~~[Reload Listeners](Reload-Listeners)~~
   - ~~[Shader Register](Shader-Regisers)~~
-  - ~~[More Texture Formats](Textures.md)~~
+  - ~~[More Texture Formats](Textures)~~
 
 </details>
 <details><summary>Enhancements</summary>
 
-- ~~[Shader Enhancements](Shader-Enhancements.md)~~
+- ~~[Shader Enhancements](Shader-Enhancements)~~
 
 </details>
