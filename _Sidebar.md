@@ -16,9 +16,9 @@
 
 - [World Events](World-Events)
 - [Recipe Builders](Recipe-Builders)
-- ~~[Command Codecs](Command-Codecs)~~
-- ~~[Reload Listeners](Reload-Listeners)~~
-- ~~[Shader Register](Shader-Regisers)~~
+- [Command Codecs](Command-Codecs)
+- [Reload Listeners](Reload-Listeners)
+- [Shader Register](Shader-Regisers)
 - ~~[More Texture Formats](Textures)~~
 
 </details>
