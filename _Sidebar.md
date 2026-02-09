@@ -18,7 +18,7 @@
 - [Recipe Builders](Recipe-Builders)
 - [Command Codecs](Command-Codecs)
 - [Reload Listeners](Reload-Listeners)
-- [Shader Register](Shader-Regisers)
+- [Shader Register](Shader-Registers)
 - ~~[More Texture Formats](Textures)~~
 
 </details>
